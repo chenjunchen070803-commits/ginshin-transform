@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "artifact-learning-path",
+  "nodes": [
+    {"id": "probability", "title": "离散概率模型", "discipline": "概率论", "objective": "列出样本结果及其概率，检查概率和为1"},
+    {"id": "expectation", "title": "离散数学期望", "discipline": "概率论", "objective": "根据分布计算期望并解释其不保证单次结果"},
+    {"id": "variance", "title": "方差与波动", "discipline": "统计学", "objective": "计算方差并区分平均收益与波动"},
+    {"id": "vector", "title": "多指标向量", "discipline": "线性代数", "objective": "将候选表示为指标向量并说明优化方向"},
+    {"id": "pareto", "title": "帕累托支配", "discipline": "多目标优化", "objective": "识别支配关系及给定候选集的非支配集合"},
+    {"id": "utility", "title": "单一效用与偏好", "discipline": "决策分析", "objective": "说明效用规则如何在非支配候选间作选择"},
+    {"id": "ml_objective", "title": "机器学习目标设计", "discipline": "人工智能", "objective": "将多个目标写成带明确偏好与约束的教学目标函数"}
+  ],
+  "edges": [
+    {"source": "probability", "target": "expectation", "type": "prerequisite", "reason": "本路径先列出离散分布再计算加权均值"},
+    {"source": "expectation", "target": "variance", "type": "prerequisite", "reason": "本路径以E[(X-E[X])²]定义方差"},
+    {"source": "vector", "target": "pareto", "type": "prerequisite", "reason": "先说明指标向量与最大化方向再比较逐维支配"},
+    {"source": "pareto", "target": "utility", "type": "prerequisite", "reason": "本路径先理解偏序选择，再加入单一效用偏好"},
+    {"source": "utility", "target": "ml_objective", "type": "prerequisite", "reason": "本路径用效用权重引出多目标损失的取舍"},
+    {"source": "expectation", "target": "utility", "type": "related", "reason": "期望可以成为效用，但效用不必是随机量"},
+    {"source": "variance", "target": "pareto", "type": "related", "reason": "收益与波动可构成两个目标，需要先统一优化方向"},
+    {"source": "pareto", "target": "vector", "type": "analogy", "reason": "用候选属性帮助理解抽象向量；不产生反向前置依赖"}
+  ]
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.zip
+
+# 示例档案和题库保留在 assets；个人资料请放入本地数据目录。
+/local-data/
+/my-profile.json
+/session-*.json
+/student-answer.txt
+/feedback.txt

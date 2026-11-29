@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "notice": "教学假设题；teacher字段只供出题者核对。此文件不是学生测验页面。每题只评所标维度。",
+  "questions": [
+    {"id": "vector-1", "node": "vector", "dimension": "recall", "prompt": "教学模型把候选属性写成v=(暴击率,额外暴击倍率)。这个向量的两个分量分别表示什么？为何要固定次序？", "hint": "向量是有序分量；交换次序会改变含义。", "teacher": {"answer": "第一分量是暴击概率，第二是相对非暴击的额外倍率；次序固定才能逐维对应比较。", "rubric": "解释分量含义和有序对应，不能把两个量混成一个。"}},
+    {"id": "vector-2", "node": "vector", "dimension": "understanding", "prompt": "教学属性向量(0.2,0.8)分别表示暴击率和额外暴击倍率，为什么直接相加不能自动得到合理的配装评分？", "hint": "即使都写成小数，含义与效用也可能不同。", "teacher": {"answer": "两分量的含义、尺度与对目标的作用不同，求和需要明确偏好或效用假设。", "rubric": "不能笼统说不同单位永远不能相加；经定义与归一化可以构造效用，但不天然成立。"}},
+    {"id": "vector-3", "node": "vector", "dimension": "application", "prompt": "教学模型：候选A暴击率20%、额外暴击倍率80%，B分别为30%、60%。按相同顺序写出小数形式向量，并说明哪一维A更高。", "hint": "百分数除以100转为小数。", "teacher": {"answer": "A=(0.2,0.8)，B=(0.3,0.6)；A第二维更高，第一维更低。", "rubric": "分量顺序和百分数换算正确，不凭求和宣布最优。"}},
+    {"id": "vector-4", "node": "vector", "dimension": "transfer", "prompt": "把机器的性能写为(吞吐量,耗电量)。P=(100,40)，Q=(90,30)。说明两维各自希望增大还是减小；哪个方案两维都更好？", "hint": "吞吐希望高，耗电希望低。", "teacher": {"answer": "吞吐越大越好，耗电越小越好；P吞吐更好而Q耗电更好，没有两维都更好的方案。", "rubric": "明确指标方向，不能不加说明地把所有分量都最大化。"}},
+    {"id": "prob-2", "node": "probability", "dimension": "understanding", "prompt": "假设每次独立抽取成功概率都固定0.1且没有保底，连续五次失败会使第六次更容易成功吗？为什么？", "hint": "题设明确了独立且概率固定。", "teacher": {"answer": "不会；在独立固定概率假设下第六次成功概率仍为0.1。", "rubric": "说明条件，不泛化成真实原神祈愿规则。"}},
+    {"id": "prob-3", "node": "probability", "dimension": "application", "prompt": "假设两次独立掉落，每次成功概率0.2，至少成功一次的概率是多少？写出计算过程。", "hint": "可先算两次都失败的概率。", "teacher": {"answer": "1-(1-0.2)^2=0.36。", "rubric": "使用独立性，避免直接0.2+0.2忽略重叠。"}},
+    {"id": "prob-4", "node": "probability", "dimension": "transfer", "prompt": "两台独立设备各有0.1概率失效，至少一台正常工作的概率是多少？说明独立性用在何处。", "hint": "至少一台正常的补事件是两台都失效。", "teacher": {"answer": "1-0.1×0.1=0.99；独立性用于两台同时失效概率相乘。", "rubric": "正确选择补事件并指出独立性。"}},
+    {"id": "exp-0", "node": "expectation", "dimension": "recall", "prompt": "在有限离散教学模型中，结果为x_i，对应概率p_i。写出数学期望公式，并说明p_i的基本约束。", "hint": "对每个结果按概率加权后求和。", "teacher": {"answer": "E[X]=Σx_i p_i，p_i≥0且Σp_i=1，结果覆盖完整分布。", "rubric": "公式及概率约束齐全。"}},
+    {"id": "pareto-0", "node": "pareto", "dimension": "recall", "prompt": "假设所有目标都要最大化，写出候选x支配y的逐维条件。", "hint": "每维不差之外，还需要一项严格改进。", "teacher": {"answer": "每个i有f_i(x)≥f_i(y)，并至少一个j使f_j(x)>f_j(y)。", "rubric": "必须有至少一维严格更好；完全相等不互相严格支配。"}},
+    {"id": "pareto-3", "node": "pareto", "dimension": "understanding", "prompt": "两个教学候选属性A=(10,48)、B=(20,38)，都越大越好。为什么不能只凭帕累托支配选出唯一最优？", "hint": "比较两维时，两者各自占优哪一维？", "teacher": {"answer": "A第二维高，B第一维高，互不支配；需进一步偏好、约束或效用规则才能唯一选择。", "rubric": "解释偏序与偏好，不把总和直接作为定义。"}},
+    {"id": "prob-1", "node": "probability", "dimension": "recall", "prompt": "假设三种互斥且覆盖所有结果的掉落概率为0.2、0.3、p，p是多少？", "hint": "所有结果概率之和是1。", "teacher": {"answer": "0.5", "rubric": "应说明完备互斥条件；独立正确基本解至少2分，提示后最高1分。"}},
+    {"id": "exp-1", "node": "expectation", "dimension": "understanding", "prompt": "假设单次伤害只能是10000或30000，为什么期望可以是24000？", "hint": "理论加权平均是否必须是某次观测值？", "teacher": {"answer": "期望是加权平均，不要求属于取值集合。", "rubric": "解释理论平均与单次结果区别，不能保证短期平均必等于24000。"}},
+    {"id": "exp-2", "node": "expectation", "dimension": "application", "prompt": "教学模型：非暴击10000，暴击概率0.7，暴击伤害为非暴击的3倍。期望多少？列式。", "hint": "分别乘两种结果的概率再相加。", "teacher": {"answer": "10000×0.3+30000×0.7=24000", "rubric": "列式、概率和计算均正确；把暴击概率当额外倍率应指出。"}},
+    {"id": "exp-3", "node": "expectation", "dimension": "transfer", "prompt": "产品收益80%概率为100元，20%概率为-50元，期望收益多少？这是否保证下次盈利？", "hint": "亏损应带负号。", "teacher": {"answer": "70元；不保证下次盈利。", "rubric": "正确计算且说明不保证单次；如果本题已看过答案，另出新题评估独立迁移。"}},
+    {"id": "pareto-1", "node": "pareto", "dimension": "application", "prompt": "假设两指标均越大越好：A=(10,48)，B=(20,38)，C=(32,22)，D=(12,24)，E=(8,16)。找出非支配集合并解释D为何不在其中。", "hint": "B的两项是否均优于D？", "teacher": {"answer": "A、B、C；B支配D。E也被支配。", "rubric": "逐维不差且至少一维严格更优；只比较两个指标之和不算正确。"}},
+    {"id": "pareto-2", "node": "pareto", "dimension": "transfer", "prompt": "设备P=(吞吐80,可靠性0.99)、Q=(100,0.95)、R=(70,0.94)，两指标均越大越好，找非支配集合。", "hint": "比较P、Q时各自是否有更好的一项？", "teacher": {"answer": "P、Q；R被二者支配。", "rubric": "不以单位不同的指标直接相加作结论。"}}
+  ]
+}
